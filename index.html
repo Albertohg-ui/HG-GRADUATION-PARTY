@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HG Graduation Party</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #101010; color: #fff; font: 1rem/1.5 system-ui, sans-serif; }
+  main { width: min(100% - 2rem, 70rem); margin: auto; padding: 2rem 0 4rem; }
+  header { text-align: center; padding: clamp(2rem, 6vw, 5rem) 0 2rem; }
+  h1, h2, p { margin: 0; }
+  h1, h2 { font-family: Georgia, serif; font-weight: 400; }
+  .monograma { display: block; font-size: clamp(7rem, 24vw, 19rem); letter-spacing: -.13em; padding-right: .13em; line-height: .85; }
+  .evento { display: block; margin-top: 1rem; font-size: clamp(2rem, 6vw, 5rem); font-style: italic; line-height: 1.1; }
+  .detalles { margin-top: 2.5rem; border-block: 1px solid #777; display: grid; grid-template-columns: 1fr 1fr; text-align: left; }
+  .detalles div { padding: 1.1rem; }
+  .detalles div + div { border-left: 1px solid #777; }
+  dt { color: #ccc; text-transform: uppercase; letter-spacing: .15em; font-size: .75rem; }
+  dd { margin: .3rem 0 0; }
+  a { color: inherit; text-underline-offset: .25em; }
+  section { background: #fff; color: #141414; padding: clamp(1.25rem, 5vw, 3rem); max-width: 45rem; margin: auto; }
+  h2 { font-size: clamp(2rem, 6vw, 3.5rem); line-height: 1; margin-bottom: 1.5rem; }
+  label, legend { font-weight: 650; }
+  input[type=text], textarea, button { width: 100%; font: inherit; border: 1px solid #666; border-radius: 0; padding: .8rem; }
+  input[type=text], textarea { display: block; margin: .35rem 0 1.25rem; }
+  fieldset { padding: 0; border: 0; margin: 0 0 1.25rem; }
+  legend { padding: 0; margin-bottom: .35rem; }
+  .opcion { display: inline-flex; align-items: center; gap: .4rem; min-height: 2.75rem; margin-right: 1rem; font-weight: 400; }
+  textarea { resize: vertical; }
+  small { display: block; color: #444; }
+  button { background: #141414; color: #fff; cursor: pointer; }
+  :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+  #estado:not(:empty) { margin-top: .65rem; }
+  @media (max-width: 34rem) {
+    .detalles { grid-template-columns: 1fr; }
+    .detalles div + div { border-left: 0; border-top: 1px solid #777; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1><span class="monograma">HG</span> <span class="evento">Graduation Party</span></h1>
+    <dl class="detalles">
+      <div><dt>Fecha y hora</dt><dd><time datetime="2026-12-05T17:00">Sábado 5 de diciembre de 2026 · 5:00 p. m.</time></dd></div>
+      <div><dt>Ubicación</dt><dd>Antonio Machado 1017, C. P. 66636<br>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=Antonio%20Machado%201017%2C%2066636%2C%20M%C3%A9xico">Ver en Google Maps</a></dd></div>
+    </dl>
+  </header>
+  <section aria-labelledby="titulo-respuesta">
+    <h2 id="titulo-respuesta">Confirma tu asistencia</h2>
+    <form id="respuesta" method="post">
+      <label for="nombre">Tu nombre</label>
+      <input type="text" id="nombre" name="nombre" autocomplete="name" maxlength="100" pattern=".*\S.*" required>
+      <fieldset>
+        <legend>¿Podrás asistir?</legend>
+        <label class="opcion"><input type="radio" name="asistencia" value="si" required> Sí, ahí estaré</label>
+        <label class="opcion"><input type="radio" name="asistencia" value="no"> No podré asistir</label>
+      </fieldset>
+      <label for="artistas">¿Qué artistas te gustaría escuchar?</label>
+      <small id="ayuda">Opcional. Escribe uno o varios artistas.</small>
+      <textarea id="artistas" name="artistas" rows="3" maxlength="350" aria-describedby="ayuda"></textarea>
+      <button type="submit">Enviar respuesta</button>
+      <p id="estado" role="status"></p>
+    </form>
+  </section>
+</main>
+<script>
+  const destino = "https://script.google.com/macros/s/AKfycbzq4RRGxkiZCFhs5mqwGmtnXR1Ga6swLlgPP57d-QAxvX_b1hkuQvHggeHmZQ5Gl5ijqQ/exec";
+  const formulario = document.querySelector("#respuesta");
+  const conectado = /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(destino);
+  if (conectado) formulario.action = destino;
+  formulario.addEventListener("submit", (evento) => {
+    if (conectado) return;
+    evento.preventDefault();
+    document.querySelector("#estado").textContent =
+      "Vista previa. El envío se habilitará cuando se conecte la hoja de respuestas.";
+  });
+</script>
+</body>
+</html>
